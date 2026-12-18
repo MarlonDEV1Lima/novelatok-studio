@@ -1,9 +1,580 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>NovelaTok Studio</title></head>
-<body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;">
-  <h1>NovelaTok Studio</h1>
-  <p>Personal vertical video studio that helps creators script, caption, render, and upload original short-form drama stories to their own TikTok account using the official TikTok Content Posting API.</p>
-  <p><a href="terms.html">Terms of Service</a> | <a href="privacy.html">Privacy Policy</a></p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NovelaZ Studio is a local Linux desktop studio for creating serialized vertical short-form drama stories and publishing them to your own TikTok account via official TikTok APIs." />
+  <meta name="theme-color" content="#111114" />
+  <link rel="icon" type="image/png" href="./icon_1024x1024.png" />
+  <title>NovelaZ Studio — Local Vertical Drama Studio for TikTok</title>
+  <style>
+    :root {
+      --bg: #111114;
+      --surface: #18181d;
+      --surface-elevated: #202027;
+      --border: #2a2a33;
+      --text: #f4f4f6;
+      --muted: #a4a4b2;
+      --accent: #e50914;
+      --accent-hover: #ff1f2b;
+      --accent-soft: rgba(229, 9, 20, 0.14);
+      --ok: #22c55e;
+      --radius: 14px;
+      --max-w: 1020px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(229, 9, 20, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #ff4d57;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 17, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #ff8087;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.07rem;
+      max-width: 60ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #464656;
+      background: var(--surface-elevated);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-card img {
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(229, 9, 20, 0.22);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .scope-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #ff949a;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 9, 20, 0.32);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-weight: 600;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #ff8087;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .callout {
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.1), rgba(24, 24, 29, 0.95));
+      border: 1px solid rgba(229, 9, 20, 0.32);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-top: 18px;
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./icon_1024x1024.png" alt="NovelaZ Studio icon" />
+        <span>NovelaZ Studio</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/MarlonDEV1Lima/novelatok-studio" target="_blank" rel="noopener noreferrer">GitHub &amp; Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot"></span> Linux Desktop Creator Studio</div>
+          <h1>Create &amp; publish serialized vertical stories — locally on your own computer.</h1>
+          <p class="lead">
+            NovelaZ Studio is a local Linux desktop application built for independent creators to script, edit,
+            subtitle, render 9:16 short-form drama episodes, and publish them directly to their own TikTok account
+            using TikTok's official OAuth 2.0 Login Kit and Content Posting API v2.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/MarlonDEV1Lima/novelatok-studio" target="_blank" rel="noopener noreferrer">View Project on GitHub</a>
+            <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+            <a class="btn btn-secondary" href="./terms.html">Terms of Service</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Application overview">
+          <img src="./icon_1024x1024.png" alt="NovelaZ Studio Desktop Logo" />
+          <h2>NovelaZ Studio Desktop</h2>
+          <p>100% local rendering, local SQLite storage, and creator-approved TikTok publishing.</p>
+          <div class="pill-list">
+            <span class="pill">Linux Desktop</span>
+            <span class="pill">OAuth 2.0 PKCE</span>
+            <span class="pill">Content Posting API v2</span>
+            <span class="pill">No Cloud Relay</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section aria-labelledby="publishing-modes">
+      <h2 id="publishing-modes" class="section-title">User-Controlled TikTok Publishing</h2>
+      <p class="section-sub">
+        Every upload in NovelaZ Studio is explicitly initiated by the creator inside the desktop interface.
+        Before any video leaves the user's computer, the app queries TikTok's Creator Info endpoint to reflect the
+        creator's real-time account settings and constraints.
+      </p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>
+            <span>Inbox / Drafts Upload</span>
+            <span class="scope-tag">video.upload</span>
+          </h3>
+          <p>
+            Sends the finished MP4 directly to the creator's TikTok Inbox as a draft so the creator can open the
+            TikTok mobile app, preview the episode, optionally attach native TikTok sounds or effects, and post manually.
+          </p>
+          <ul>
+            <li>Explicit click-to-upload action per episode</li>
+            <li>Direct local-to-TikTok chunked transfer</li>
+            <li>Ideal for creators who prefer final review in TikTok</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>
+            <span>User-Initiated Direct Post</span>
+            <span class="scope-tag">video.publish</span>
+          </h3>
+          <p>
+            Publishes directly to the creator's TikTok profile only after the creator manually reviews the video,
+            caption, hashtags, privacy settings, interaction toggles, and commercial content disclosures.
+          </p>
+          <ul>
+            <li>Creator-selected privacy level (no pre-selected default)</li>
+            <li>Explicit Comment, Duet, and Stitch controls synced with account rules</li>
+            <li>Commercial / Branded Content disclosure toggle (Your Brand / Branded Content)</li>
+            <li>Explicit Music Usage Confirmation before publishing</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout">
+        <p>
+          <strong>Privacy-first architecture:</strong> NovelaZ Studio does not run a cloud backend that collects or
+          proxies TikTok OAuth tokens. Your <code>access_token</code>, <code>refresh_token</code>, and profile metadata
+          remain exclusively inside your local SQLite database on your own machine, and you can disconnect at any time.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-it-works">
+      <h2 id="how-it-works" class="section-title">How the Desktop Workflow Works</h2>
+      <p class="section-sub">Four transparent steps from local story creation to official TikTok publishing.</p>
+
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Produce Locally</h3>
+          <p>Write episodic drama arcs, generate synchronized captions, and render 9:16 vertical MP4 videos locally with FFmpeg.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Authorize via OAuth</h3>
+          <p>Sign in with TikTok Login Kit (<code>user.info.basic</code>) to confirm your connected account display name and avatar.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Configure &amp; Disclose</h3>
+          <p>Review Creator Info limits, choose privacy level, set Comment/Duet/Stitch options, and declare any commercial content.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Upload or Publish</h3>
+          <p>Explicitly send your episode to TikTok Inbox (<code>video.upload</code>) or publish directly (<code>video.publish</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="compliance-links">
+      <h2 id="compliance-links" class="section-title">Documentation &amp; Legal Resources</h2>
+      <p class="section-sub">Review our data practices, terms of use, or open an issue on GitHub for support.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Privacy Policy</h3>
+          <p>Full breakdown of TikTok scopes, local SQLite token storage, retention, and revocation instructions.</p>
+          <p style="margin-top: 12px;"><a href="./privacy.html">Read Privacy Policy &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Terms of Service</h3>
+          <p>Creator responsibilities, TikTok Community Guidelines &amp; Branded Content compliance, and software terms.</p>
+          <p style="margin-top: 12px;"><a href="./terms.html">Read Terms of Service &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Support &amp; Source</h3>
+          <p>Questions, bug reports, or API compliance inquiries are handled directly via the project's GitHub repository.</p>
+          <p style="margin-top: 12px;"><a href="https://github.com/MarlonDEV1Lima/novelatok-studio" target="_blank" rel="noopener noreferrer">Open GitHub Repository &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 NovelaZ Studio. Independent desktop tool — not affiliated with or endorsed by TikTok.</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/MarlonDEV1Lima/novelatok-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

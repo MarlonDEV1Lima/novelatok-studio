@@ -1,13 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Privacy Policy - NovelaTok Studio</title></head>
-<body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;">
-  <h1>Privacy Policy — NovelaTok Studio</h1>
-  <p>Last updated: December 2026</p>
-  <p>NovelaTok Studio runs locally on the user's own computer. We do not operate external tracking servers or sell user data.</p>
-  <h2>Data Accessed via TikTok API</h2>
-  <p>When a user connects their TikTok account via OAuth 2.0, the application stores the OAuth access token, refresh token, open_id, and basic display name strictly inside the user's local database solely to upload or publish videos initiated by the user.</p>
-  <h2>Data Deletion</h2>
-  <p>Users can disconnect their TikTok account at any time inside the application settings, which immediately removes stored OAuth tokens from the local database.</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for NovelaZ Studio Desktop detailing TikTok API scopes, local-only SQLite storage, retention, and revocation instructions." />
+  <meta name="theme-color" content="#111114" />
+  <link rel="icon" type="image/png" href="./icon_1024x1024.png" />
+  <title>Privacy Policy — NovelaZ Studio</title>
+  <style>
+    :root {
+      --bg: #111114;
+      --surface: #18181d;
+      --surface-elevated: #202027;
+      --border: #2a2a33;
+      --text: #f4f4f6;
+      --muted: #a4a4b2;
+      --accent: #e50914;
+      --accent-soft: rgba(229, 9, 20, 0.14);
+      --radius: 14px;
+      --max-w: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(820px 360px at 80% -10%, rgba(229, 9, 20, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #ff4d57;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1f1f26;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: #f8b4b8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 17, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 44px 0 36px;
+    }
+
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ff8087;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3.8vw, 2.4rem);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      letter-spacing: -0.015em;
+    }
+
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul,
+    .card ol {
+      margin: 8px 0 12px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .card strong {
+      color: var(--text);
+    }
+
+    .scope-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .highlight {
+      border-left: 3px solid var(--accent);
+      background: rgba(229, 9, 20, 0.08);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./icon_1024x1024.png" alt="NovelaZ Studio icon" />
+        <span>NovelaZ Studio</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="./index.html">Overview</a>
+        <a class="active" href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/MarlonDEV1Lima/novelatok-studio" target="_blank" rel="noopener noreferrer">GitHub &amp; Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <div class="eyebrow">Legal &amp; Data Protection</div>
+      <h1>Privacy Policy — NovelaZ Studio</h1>
+      <p class="meta"><strong>Effective Date:</strong> December 2026 &nbsp;&middot;&nbsp; <strong>Applies to:</strong> NovelaZ Studio Desktop (Linux) and its official TikTok OAuth callback relay</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Overview &amp; Operator Information</h2>
+      <p>
+        <strong>NovelaZ Studio</strong> is a local Linux desktop application operated and maintained by Marlon Lima
+        (<a href="https://github.com/MarlonDEV1Lima/novelatok-studio" target="_blank" rel="noopener noreferrer">github.com/MarlonDEV1Lima/novelatok-studio</a>).
+        The application enables creators to produce serialized vertical short-form videos locally and upload or publish
+        them to their own authorized TikTok accounts via TikTok's official Login Kit and Content Posting API v2.
+      </p>
+      <p>
+        For privacy inquiries, data questions, or support requests, please contact the operator via GitHub Issues:
+        <a href="https://github.com/MarlonDEV1Lima/novelatok-studio/issues" target="_blank" rel="noopener noreferrer">https://github.com/MarlonDEV1Lima/novelatok-studio/issues</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. TikTok API Scopes &amp; Data Accessed</h2>
+      <p>
+        NovelaZ Studio requests only the minimum TikTok API scopes strictly required for creator authentication and
+        user-initiated video uploading/publishing. Below is the complete inventory of TikTok scopes, endpoints, and
+        fields accessed by the application:
+      </p>
+
+      <div class="scope-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>TikTok Scope / Endpoint</th>
+              <th>Data Fields Accessed</th>
+              <th>Purpose in NovelaZ Studio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>user.info.basic</code></td>
+              <td><code>open_id</code>, <code>display_name</code>, <code>avatar_url</code></td>
+              <td>Displayed locally inside the desktop app interface so the creator can visually confirm which TikTok account is currently connected.</td>
+            </tr>
+            <tr>
+              <td>Creator Info<br /><code>/v2/post/publish/creator_info/query/</code></td>
+              <td><code>privacy_level_options</code>, <code>comment_disabled</code>, <code>duet_disabled</code>, <code>stitch_disabled</code>, <code>max_video_post_duration_sec</code></td>
+              <td>Used exclusively at publish time to enforce the creator's real-time TikTok account posting rules, allowed privacy options, interaction availability, and maximum video duration inside the app UI.</td>
+            </tr>
+            <tr>
+              <td><code>video.upload</code> &amp; <code>video.publish</code></td>
+              <td>User-selected video MP4 file, caption, hashtags, interaction settings (comment/duet/stitch), privacy level, and commercial/branded content disclosure flags</td>
+              <td>Transmitted directly from the user's own computer to TikTok's official Content Posting API v2 to either deliver a draft to TikTok Inbox (<code>video.upload</code>) or execute a user-initiated Direct Post (<code>video.publish</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Local-Only Storage &amp; Zero Data Selling or Sharing</h2>
+      <p>
+        NovelaZ Studio is architected to run locally on the user's computer without a developer-operated cloud database
+        or external tracking infrastructure:
+      </p>
+      <ul>
+        <li>
+          <strong>Local SQLite Storage Only:</strong> All TikTok OAuth tokens (<code>access_token</code>,
+          <code>refresh_token</code>, token expiration timestamps) and basic connected profile metadata
+          (<code>open_id</code>, <code>display_name</code>, <code>avatar_url</code>) are stored
+          <strong>locally only</strong> in an SQLite database on the user's own computer.
+        </li>
+        <li>
+          <strong>Static OAuth Callback Relay:</strong> The web page at <code>callback.html</code> is a static HTML
+          relay that forwards the OAuth authorization code directly in the user's own browser to the local desktop
+          server (<code>http://127.0.0.1:8000/api/tiktok/callback</code>). It does not log, store, or transmit OAuth
+          codes or tokens to any external server.
+        </li>
+        <li>
+          <strong>Never Sold, Transferred, or Shared:</strong> TikTok API data and OAuth tokens are
+          <strong>never sold, rented, transferred, or shared</strong> with third parties, data brokers, advertisers,
+          analytics platforms, or external servers.
+        </li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Clarification on Optional User-Configured Providers:</strong> Users may optionally configure their own
+        API keys for third-party creative tools (such as AI script/voice generation or stock media providers) inside
+        their local settings. Those optional providers receive <strong>only</strong> story text, creative prompts, or
+        stock search queries initiated by the user — they <strong>never</strong> receive TikTok OAuth tokens,
+        TikTok <code>open_id</code> values, or any TikTok account data.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>
+        Because NovelaZ Studio stores TikTok credentials exclusively in your local SQLite database, you have complete
+        control over retention and deletion at all times:
+      </p>
+      <ul>
+        <li>
+          OAuth tokens and cached basic profile information remain on your device only while your TikTok account stays
+          connected in the app.
+        </li>
+        <li>
+          Disconnecting your account immediately removes the stored <code>access_token</code>,
+          <code>refresh_token</code>, and connected TikTok profile details from the local SQLite database.
+        </li>
+        <li>
+          Uninstalling NovelaZ Studio or deleting its local data directory / SQLite database permanently erases all
+          locally stored configuration and media files from your machine.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. How to Disconnect &amp; Revoke TikTok Access</h2>
+      <p>You can revoke NovelaZ Studio's access to your TikTok account at any time using either or both methods below:</p>
+
+      <h3>Method A — Inside NovelaZ Studio Desktop</h3>
+      <ol>
+        <li>Open <strong>NovelaZ Studio</strong> on your computer.</li>
+        <li>Navigate to <strong>Settings (Configurações) &rarr; TikTok</strong>.</li>
+        <li>Click <strong>"Desconectar"</strong> (Disconnect) to immediately clear stored OAuth tokens and unlink your account locally.</li>
+      </ol>
+
+      <h3>Method B — Inside the TikTok App</h3>
+      <ol>
+        <li>Open the <strong>TikTok app</strong> and go to your profile.</li>
+        <li>Navigate to <strong>Settings and privacy &rarr; Security and permissions &rarr; Manage app permissions</strong>.</li>
+        <li>Select <strong>NovelaZ Studio</strong> and tap <strong>Remove access</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>6. Children's Privacy &amp; Minimum Age</h2>
+      <p>
+        NovelaZ Studio is not directed to or intended for individuals under the age of <strong>13</strong> (or the
+        higher minimum age required to hold a TikTok account or consent to data processing in the user's jurisdiction).
+        Because the application operates locally and does not maintain user accounts on external servers, we do not
+        knowingly collect personal information from children. If you believe a minor has used this software in
+        violation of applicable age requirements, please contact us via our GitHub Issues page so we can assist.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect improvements to NovelaZ Studio or updates to
+        TikTok API requirements. Any changes will be posted on this page with an updated effective date.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 NovelaZ Studio. Independent desktop tool — not affiliated with or endorsed by TikTok.</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/MarlonDEV1Lima/novelatok-studio/issues" target="_blank" rel="noopener noreferrer">Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
